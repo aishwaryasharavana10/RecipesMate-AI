@@ -3,4 +3,4 @@ chromadb
 sentence-transformers
 google-genai
 python-dotenv
-pypdf
+pypdf==5.9.0
