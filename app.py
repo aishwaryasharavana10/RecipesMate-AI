@@ -428,19 +428,17 @@ with recipe_tab:
                         f"Recipe generation failed: {error}"
                     )
 
-   # Display generated recipe
+  # Display generated recipe
 if st.session_state.get("generated_recipe"):
 
     st.divider()
 
     st.markdown("## 👨‍🍳 Your Recipe")
 
-    # Get food image
     dish_name = st.session_state.generated_dish
     image_url = get_food_image(dish_name)
 
-    # Display food image
-        if image_url:
+    if image_url:
         st.image(
             image_url,
             caption=dish_name,
@@ -449,7 +447,6 @@ if st.session_state.get("generated_recipe"):
     else:
         st.info("Food image is not available for this dish.")
 
-    # Display recipe
     st.markdown(
         st.session_state.generated_recipe
     )
@@ -459,8 +456,6 @@ if st.session_state.get("generated_recipe"):
         "may need adjustment based on your ingredients "
         "and cooking equipment."
     )
-
-
  
 
 # ==================================================
