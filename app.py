@@ -16,7 +16,7 @@ from database import store_chunks, collection
 from retrieval import get_relevant_context
 from verification import verify_context, format_sources
 from llm import generate_answer, generate_recipe
-from recipe_generator import generate_recipe
+
 
 
 # ---------------- PAGE CONFIGURATION ----------------
