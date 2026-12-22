@@ -441,11 +441,12 @@ if st.session_state.get("generated_recipe"):
 
     # Display food image
     if image_url:
-        st.image(
-            image_url,
-            caption=dish_name,
-            use_container_width=True
-        )
+       if image_url:
+    st.image(
+        image_url,
+        caption=dish_name,
+        width=350
+    )
     else:
         st.info("Food image is not available for this dish.")
 
