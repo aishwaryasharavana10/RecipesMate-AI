@@ -2,16 +2,16 @@
 import streamlit as st
 import requests
 def get_food_image(food_name):
-
     try:
         url = "https://www.themealdb.com/api/json/v1/1/search.php"
 
-        params = {
-            "s": food_name
-        }
+        response = requests.get(
+            url,
+            params={"s": food_name},
+            timeout=15
+        )
 
-        response = requests.get(url, params=params, timeout=10)
-
+        response.raise_for_status()
         data = response.json()
 
         meals = data.get("meals")
@@ -19,9 +19,15 @@ def get_food_image(food_name):
         if meals:
             return meals[0].get("strMealThumb")
 
+        st.warning("No matching food image found.")
         return None
 
-    except Exception:
+    except requests.RequestException as error:
+        st.error(f"Image API error: {error}")
+        return None
+
+    except Exception as error:
+        st.error(f"Image error: {error}")
         return None
 # Initialize session state
 
