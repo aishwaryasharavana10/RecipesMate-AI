@@ -1,6 +1,28 @@
 
 import streamlit as st
 import requests
+def get_food_image(food_name):
+
+    try:
+        url = "https://www.themealdb.com/api/json/v1/1/search.php"
+
+        params = {
+            "s": food_name
+        }
+
+        response = requests.get(url, params=params, timeout=10)
+
+        data = response.json()
+
+        meals = data.get("meals")
+
+        if meals:
+            return meals[0].get("strMealThumb")
+
+        return None
+
+    except Exception:
+        return None
 # Initialize session state
 
 if "messages" not in st.session_state:
@@ -406,23 +428,37 @@ with recipe_tab:
                         f"Recipe generation failed: {error}"
                     )
 
-    # Display generated recipe
-    if st.session_state.get("generated_recipe"):
+   # Display generated recipe
+if st.session_state.get("generated_recipe"):
 
-        st.divider()
+    st.divider()
 
-        st.markdown("## 👨‍🍳 Your Recipe")
+    st.markdown("## 👨‍🍳 Your Recipe")
 
-        st.markdown(
-            st.session_state.generated_recipe
+    # Get food image
+    dish_name = st.session_state.generated_dish
+    image_url = get_food_image(dish_name)
+
+    # Display food image
+    if image_url:
+        st.image(
+            image_url,
+            caption=dish_name,
+            use_container_width=True
         )
+    else:
+        st.info("Food image is not available for this dish.")
 
-        st.caption(
-            "AI-generated recipe. Cooking times and quantities "
-            "may need adjustment based on your ingredients "
-            "and cooking equipment."
-        )
+    # Display recipe
+    st.markdown(
+        st.session_state.generated_recipe
+    )
 
+    st.caption(
+        "AI-generated recipe. Cooking times and quantities "
+        "may need adjustment based on your ingredients "
+        "and cooking equipment."
+    )
 
 
  
