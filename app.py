@@ -1,5 +1,6 @@
 
 import streamlit as st
+import requests
 # Initialize session state
 
 if "messages" not in st.session_state:
