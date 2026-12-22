@@ -213,7 +213,28 @@ header[data-testid="stHeader"] {
 [data-testid="stToolbar"] {
     background: transparent !important;
 }
+    .stTextInput input,
+.stTextArea textarea {
+    color: black !important;
+    background-color: white !important;
+}
 
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #666666 !important;
+    opacity: 1;
+}
+/* Chat input box */
+.stChatInput textarea {
+    color: black !important;
+    background-color: white !important;
+    -webkit-text-fill-color: black !important;
+}
+
+.stChatInput textarea::placeholder {
+    color: #666666 !important;
+    -webkit-text-fill-color: #666666 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -293,6 +314,8 @@ with st.sidebar:
 
         st.session_state.messages = []
         st.rerun()
+    
+       
 
 
 # ---------------- MAIN HEADER ----------------
@@ -398,6 +421,7 @@ with recipe_tab:
             "may need adjustment based on your ingredients "
             "and cooking equipment."
         )
+
 
 
  
