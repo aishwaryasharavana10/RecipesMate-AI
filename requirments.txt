@@ -4,3 +4,4 @@ sentence-transformers
 google-genai
 python-dotenv
 pypdf==5.9.0
+numpy
