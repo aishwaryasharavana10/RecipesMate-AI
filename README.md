@@ -79,3 +79,13 @@ B.Tech – Information Technology
 ---
 
 ⭐ If you find this project useful, feel free to explore the live application!
+
+## 📸 Project Screenshots
+### 🏠 Home Page
+![Home Page](screenshots/home.png)
+
+### 🍲 Recipe Generation
+![Recipe Generation](screenshots/recipe-generation.png)
+
+### 💬 AI Chat Interface
+![AI Chat](screenshots/chat-interface.png)
